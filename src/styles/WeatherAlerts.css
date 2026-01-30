@@ -1,0 +1,379 @@
+.weather-alerts {
+  width: 100%;
+}
+
+.alerts-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.alerts-header h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.alerts-header p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.alerts-container {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.alerts-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.alert-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.alert-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.alert-card.alert-high {
+  border-left-color: var(--danger-color);
+  background-color: #fff5f5;
+}
+
+.alert-card.alert-high:hover {
+  background-color: #ffe8e8;
+}
+
+.alert-card.alert-medium {
+  border-left-color: var(--warning-color);
+  background-color: #fff8f0;
+}
+
+.alert-card.alert-medium:hover {
+  background-color: #fff0e0;
+}
+
+.alert-card.alert-low {
+  border-left-color: var(--success-color);
+  background-color: #f1f8f4;
+}
+
+.alert-card.alert-low:hover {
+  background-color: #e0f0e8;
+}
+
+.alert-card.selected {
+  box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.2), var(--shadow-lg);
+}
+
+.alert-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.alert-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.alert-title-section {
+  flex: 1;
+}
+
+.alert-title-section h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.alert-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.severity-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.severity-high {
+  background-color: #ffcdd2;
+  color: #c62828;
+}
+
+.severity-medium {
+  background-color: #ffe0b2;
+  color: #e65100;
+}
+
+.severity-low {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+}
+
+.alert-card-body {
+  margin-bottom: 1rem;
+}
+
+.alert-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.alert-recommendation {
+  background-color: rgba(76, 175, 80, 0.1);
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0;
+}
+
+.alert-expand-hint {
+  font-size: 0.8rem;
+  color: #999;
+  text-align: center;
+  padding-top: 0.5rem;
+  border-top: 1px solid #eee;
+}
+
+/* Details Panel */
+.alert-details-panel {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--light-bg);
+}
+
+.details-header h3 {
+  margin: 0;
+  color: var(--primary-color);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.details-content h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.detail-message {
+  color: #666;
+  margin: 0 0 1rem 0;
+}
+
+.details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background-color: var(--light-bg);
+  border-radius: 4px;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #333;
+  text-transform: capitalize;
+}
+
+.detail-value {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.recommendation-box {
+  background-color: #f1f8f4;
+  padding: 1rem;
+  border-left: 4px solid var(--success-color);
+  border-radius: 6px;
+}
+
+.recommendation-box h5 {
+  margin: 0 0 0.75rem 0;
+  color: var(--primary-color);
+}
+
+.recommendation-box ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #555;
+}
+
+.recommendation-box li {
+  margin-bottom: 0.5rem;
+}
+
+/* Forecast Section */
+.forecast-section {
+  margin-top: 2rem;
+}
+
+.forecast-section h3 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.forecast-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.forecast-time {
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0 0 0.5rem 0;
+}
+
+.forecast-condition {
+  font-size: 2rem;
+  margin: 0.5rem 0;
+}
+
+.forecast-temp {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--warning-color);
+  margin: 0.5rem 0;
+}
+
+.forecast-rain {
+  font-size: 0.9rem;
+  color: var(--info-color);
+  margin: 0;
+}
+
+/* Map Section Wrapper */
+.map-section-wrapper {
+  margin-top: 2rem;
+}
+
+.map-section-wrapper h3 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .alerts-container {
+    grid-template-columns: 1fr;
+  }
+
+  .alert-details-panel {
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .alerts-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .alert-card-header {
+    flex-wrap: wrap;
+  }
+
+  .alert-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .alerts-container {
+    gap: 1rem;
+  }
+
+  .forecast-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
