@@ -13,29 +13,29 @@ function App() {
     lat: 19.7515,
     lng: 75.7139
   })
-  const [loadingLocation, setLoadingLocation] = useState(true)
+  const [loadingLocation, setLoadingLocation] = useState(() => Boolean(navigator.geolocation))
 
   useEffect(() => {
     // Get user's current location
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords
-          setUserLocation(prev => ({
-            ...prev,
-            lat: latitude,
-            lng: longitude
-          }))
-          setLoadingLocation(false)
-        },
-        (error) => {
-          console.log('Location access denied, using default:', error)
-          setLoadingLocation(false)
-        }
-      )
-    } else {
-      setLoadingLocation(false)
+    if (!navigator.geolocation) {
+      return
     }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords
+        setUserLocation(prev => ({
+          ...prev,
+          lat: latitude,
+          lng: longitude
+        }))
+        setLoadingLocation(false)
+      },
+      (error) => {
+        console.log('Location access denied, using default:', error)
+        setLoadingLocation(false)
+      }
+    )
   }, [])
 
   const renderPage = () => {

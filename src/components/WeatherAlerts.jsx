@@ -106,15 +106,6 @@ function WeatherAlerts({ userLocation }) {
     { time: '9 PM', temp: '18°C', condition: '🌙 Clear', rain: '0mm' }
   ])
 
-  const getSeverityColor = (severity) => {
-    switch(severity) {
-      case 'high': return '#ff4444'
-      case 'medium': return '#ff9800'
-      case 'low': return '#4caf50'
-      default: return '#2196f3'
-    }
-  }
-
   return (
     <div className="weather-alerts">
       <div className="alerts-header">

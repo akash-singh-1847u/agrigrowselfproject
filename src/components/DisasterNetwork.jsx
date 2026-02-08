@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import '../styles/DisasterNetwork.css'
 
-function DisasterNetwork({ userLocation }) {
+function DisasterNetwork() {
   const [reports] = useState([
     {
       id: 1,
