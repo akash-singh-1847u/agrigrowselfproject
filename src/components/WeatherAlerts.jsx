@@ -1,90 +1,100 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import MapComponent from './MapComponent'
 import '../styles/WeatherAlerts.css'
 
 function WeatherAlerts({ userLocation }) {
-  const [alerts] = useState([
-    {
-      id: 1,
-      type: 'rain',
-      title: 'Heavy Rain Alert',
-      message: '45mm rainfall expected',
-      location: 'Kampur, 2km radius',
-      time: 'Next 6 hours',
-      severity: 'high',
-      recommendation: 'Postpone irrigation and spray activities',
-      details: {
-        startTime: '2:00 PM',
-        endTime: '8:00 PM',
-        probability: '85%',
-        intensity: 'Heavy'
+  const alerts = useMemo(() => {
+    const baseLat = userLocation.lat ?? 19.7515
+    const baseLng = userLocation.lng ?? 75.7139
+
+    return [
+      {
+        id: 1,
+        type: 'rain',
+        title: 'Heavy Rain Alert',
+        message: '45mm rainfall expected',
+        location: `${userLocation.village}, 2km radius`,
+        time: 'Next 6 hours',
+        severity: 'high',
+        recommendation: 'Postpone irrigation and spray activities',
+        coordinates: { lat: baseLat + 0.012, lng: baseLng - 0.006 },
+        details: {
+          startTime: '2:00 PM',
+          endTime: '8:00 PM',
+          probability: '85%',
+          intensity: 'Heavy'
+        }
+      },
+      {
+        id: 2,
+        type: 'frost',
+        title: 'Frost Warning',
+        message: 'Temperature drop expected',
+        location: 'Northern fields',
+        time: 'Tonight 2-6 AM',
+        severity: 'medium',
+        recommendation: 'Cover sensitive crops with mulch or cloth',
+        coordinates: { lat: baseLat + 0.018, lng: baseLng + 0.01 },
+        details: {
+          minTemp: '2°C',
+          duration: '4 hours',
+          risk: 'Moderate',
+          crops: 'Cotton, Tomato'
+        }
+      },
+      {
+        id: 3,
+        type: 'pest',
+        title: 'Pest Alert - Armyworm',
+        message: 'Armyworm infestation detected',
+        location: 'Field 3, 1.2km away',
+        time: 'Reported 1 hour ago',
+        severity: 'high',
+        recommendation: 'Spray recommended pesticides (Spinosad 45% SC)',
+        coordinates: { lat: baseLat - 0.008, lng: baseLng + 0.014 },
+        details: {
+          pesticide: 'Spinosad 45% SC @ 800ml per acre',
+          sprayWindow: '5:00 AM - 8:00 AM',
+          coverage: 'Complete foliage coverage',
+          waterQuality: 'Soft water required'
+        }
+      },
+      {
+        id: 4,
+        type: 'heat',
+        title: 'Heat Wave Warning',
+        message: 'Extreme heat expected',
+        location: 'Entire region',
+        time: 'Next 3 days',
+        severity: 'medium',
+        recommendation: 'Increase irrigation frequency for heat-sensitive crops',
+        coordinates: { lat: baseLat - 0.016, lng: baseLng - 0.012 },
+        details: {
+          maxTemp: '38°C',
+          duration: '3 days',
+          crops: 'Sugarcane, Corn',
+          waterNeeded: '+20-30% irrigation'
+        }
+      },
+      {
+        id: 5,
+        type: 'spray',
+        title: 'Perfect Spray Window',
+        message: 'Ideal conditions for pesticide spray',
+        location: 'All fields',
+        time: 'Tomorrow 5:00 AM - 8:00 AM',
+        severity: 'low',
+        recommendation: 'Execute planned spray schedule',
+        coordinates: { lat: baseLat + 0.004, lng: baseLng - 0.002 },
+        details: {
+          windSpeed: '3-5 km/h',
+          humidity: '70-75%',
+          temperature: '15-20°C',
+          rainfall: '0% chance'
+        }
       }
-    },
-    {
-      id: 2,
-      type: 'frost',
-      title: 'Frost Warning',
-      message: 'Temperature drop expected',
-      location: 'Northern fields',
-      time: 'Tonight 2-6 AM',
-      severity: 'medium',
-      recommendation: 'Cover sensitive crops with mulch or cloth',
-      details: {
-        minTemp: '2°C',
-        duration: '4 hours',
-        risk: 'Moderate',
-        crops: 'Cotton, Tomato'
-      }
-    },
-    {
-      id: 3,
-      type: 'pest',
-      title: 'Pest Alert - Armyworm',
-      message: 'Armyworm infestation detected',
-      location: 'Field 3, 1.2km away',
-      time: 'Reported 1 hour ago',
-      severity: 'high',
-      recommendation: 'Spray recommended pesticides (Spinosad 45% SC)',
-      details: {
-        pesticide: 'Spinosad 45% SC @ 800ml per acre',
-        sprayWindow: '5:00 AM - 8:00 AM',
-        coverage: 'Complete foliage coverage',
-        waterQuality: 'Soft water required'
-      }
-    },
-    {
-      id: 4,
-      type: 'heat',
-      title: 'Heat Wave Warning',
-      message: 'Extreme heat expected',
-      location: 'Entire region',
-      time: 'Next 3 days',
-      severity: 'medium',
-      recommendation: 'Increase irrigation frequency for heat-sensitive crops',
-      details: {
-        maxTemp: '38°C',
-        duration: '3 days',
-        crops: 'Sugarcane, Corn',
-        waterNeeded: '+20-30% irrigation'
-      }
-    },
-    {
-      id: 5,
-      type: 'spray',
-      title: 'Perfect Spray Window',
-      message: 'Ideal conditions for pesticide spray',
-      location: 'All fields',
-      time: 'Tomorrow 5:00 AM - 8:00 AM',
-      severity: 'low',
-      recommendation: 'Execute planned spray schedule',
-      details: {
-        windSpeed: '3-5 km/h',
-        humidity: '70-75%',
-        temperature: '15-20°C',
-        rainfall: '0% chance'
-      }
-    }
-  ])
+    ]
+  }, [userLocation.lat, userLocation.lng, userLocation.village])
 
   const [selectedAlert, setSelectedAlert] = useState(null)
   const [forecast] = useState([
@@ -95,15 +105,6 @@ function WeatherAlerts({ userLocation }) {
     { time: '6 PM', temp: '22°C', condition: '☁️ Cloudy', rain: '0mm' },
     { time: '9 PM', temp: '18°C', condition: '🌙 Clear', rain: '0mm' }
   ])
-
-  const getSeverityColor = (severity) => {
-    switch(severity) {
-      case 'high': return '#ff4444'
-      case 'medium': return '#ff9800'
-      case 'low': return '#4caf50'
-      default: return '#2196f3'
-    }
-  }
 
   return (
     <div className="weather-alerts">

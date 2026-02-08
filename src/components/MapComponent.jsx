@@ -39,14 +39,6 @@ function MapComponent({
   }, [])
 
   const mapCenter = userLocation || center
-  const currentMarker = userLocation ? [
-    { 
-      position: userLocation, 
-      popup: '📍 Your Current Location', 
-      color: 'blue' 
-    }
-  ] : []
-
   return (
     <div className="map-component">
       <div className="map-header">
